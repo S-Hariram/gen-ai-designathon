@@ -1,27 +1,30 @@
 # Backend Engineering & Sub-Millisecond API Standards Skill
 
-This skill defines the official **Master-Grade Backend Standards** for high-velocity hackathons. It guarantees zero token wastage for AI agents, lightning-fast (<15ms) database queries, strict naming conventions, and a unified, predictable API response dictionary across every single endpoint.
+This skill defines the official **Master-Grade Backend Standards** for high-velocity hackathons. It guarantees clean layer isolation, lightning-fast (<15ms) database queries, strict naming conventions, and a unified, predictable API response dictionary across every single endpoint.
 
 ---
 
-## 1. The Token-Economy Rule: Anti-Bloat Codebase (Max 150 Lines)
+## 1. Practical File Size & Token Economics (Balanced Modularity)
 
-> **Why This Wins Hackathons:**  
-> Large, monolithic 1,000-line files burn AI context windows, cause agent hallucination, slow down turn completion, and create massive merge conflicts for your team.
+> **Realistic Rule:**  
+> We do NOT enforce microscopic line limits that fragment code into dozens of tiny files.  
+> Instead, we enforce the **Single Responsibility Principle (SRP)** with healthy, practical boundaries:
 
-### Strict File Budget Rules:
-- **Max 150 lines per file:** If a file exceeds 150 lines, it MUST be broken into focused sub-modules.
-- **Single Responsibility Principle (SRP):**
-  - 1 Endpoint Route file handles 1 resource domain (e.g., `api/v1/endpoints/items.py`).
-  - 1 Service handles business logic for 1 resource (e.g., `services/item_service.py`).
-  - 1 Repository handles database access for 1 table (e.g., `repositories/item_repository.py`).
-- **Zero Bloat Comments:** Avoid verbose docstrings that re-state what the code does. Keep code self-documenting.
+### Guidelines:
+- **Sweet Spot: 200 – 350 lines per file:** This is the ideal range for a complete, readable service, repository, or router.
+- **Upper Ceiling: ~500 lines:** If a file grows beyond 400-500 lines, evaluate if it is doing multiple jobs (e.g., both LLM orchestration and DB storage) and split by responsibility.
+- **Single Responsibility (SRP):**
+  - 1 Endpoint Route file per domain (e.g., `endpoints/items.py`, `endpoints/auth.py`).
+  - 1 Service per domain (e.g., `services/item_service.py`, `services/ai_service.py`).
+  - 1 Repository per database table (e.g., `repositories/item_repository.py`).
+- **Why this matters for AI Agents:**  
+  Modular files allow the AI to read only the exact service or endpoint it needs to edit, rather than ingesting a 2,000-line monolithic script. This saves prompt tokens, speeds up responses, and avoids breaking unrelated features.
 
 ---
 
-## 2. Universal API Response Envelope: Consistent Data Structure
+## 2. Universal API Response Envelope
 
-Every single API response across the entire backend MUST return the exact same dictionary structure:
+Every single API response across the entire backend returns the exact same envelope structure:
 
 ### Successful Response Format (`HTTP 200/201`)
 ```json
@@ -53,30 +56,6 @@ Every single API response across the entire backend MUST return the exact same d
 }
 ```
 
-### Pydantic Generic Schema Implementation:
-```python
-from typing import Generic, TypeVar, Optional, Any
-from pydantic import BaseModel
-
-T = TypeVar("T")
-
-class ResponseMeta(BaseModel):
-    timestamp: str
-    execution_ms: Optional[float] = None
-
-class ErrorDetail(BaseModel):
-    code: str
-    message: str
-    details: Optional[Any] = None
-
-class ApiResponse(BaseModel, Generic[T]):
-    success: bool
-    data: Optional[T] = None
-    message: Optional[str] = None
-    error: Optional[ErrorDetail] = None
-    meta: Optional[ResponseMeta] = None
-```
-
 ---
 
 ## 3. Sub-Millisecond Database Query Rules (<15ms)
@@ -86,27 +65,20 @@ Hackathon demos can freeze when unindexed queries run on stage. All repository m
 1. **Mandatory Indexing:**  
    Every column used in a `.filter()`, `WHERE`, or `JOIN` clause MUST have `index=True` in the model definition.
    ```python
-   # Correct
    id = Column(Integer, primary_key=True, index=True)
    user_id = Column(Integer, ForeignKey("users.id"), index=True)
    status = Column(String(50), index=True)
    ```
 2. **Selective Column Projection (No `SELECT *` for Heavy Tables):**  
-   For large tables with large text/embeddings, query only necessary columns:
-   ```python
-   # Fast
-   db.query(Item.id, Item.title).filter(Item.status == "active").all()
-   ```
+   For large tables with large text/embeddings, query only necessary columns.
 3. **Pagination by Default:**  
-   Never execute an unbounded `.all()`. Always pass `limit` (max 100) and `skip`.
+   Never execute an unbounded `.all()`. Always pass `limit` (default 50-100) and `skip`.
 4. **Lean Transactions:**  
-   Keep DB session scopes short. Perform calculations outside of open DB transactions.
+   Keep DB session scopes short. Perform external network calls (LLM, Resend) **outside** of open database transactions.
 
 ---
 
 ## 4. Strict Naming Conventions
-
-Consistency allows team members and AI assistants to navigate the codebase instantly without searching:
 
 | Entity | Convention | Example |
 | :--- | :--- | :--- |
@@ -139,9 +111,3 @@ Database (SQLite / PostgreSQL)
 - **Service:** Handles business calculations, AI agents, third-party APIs. NEVER runs raw SQL.
 - **Repository:** ONLY performs CRUD and query operations. NEVER handles HTTP status codes or exceptions.
 - **Schemas:** Data transfer objects (DTOs) with Pydantic validation.
-
----
-
-## 6. Real-Time Performance Middleware
-
-FastAPI middleware automatically measures request execution time in milliseconds and attaches it to the response header `X-Process-Time-Ms` and metadata envelope.

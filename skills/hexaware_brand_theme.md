@@ -53,21 +53,7 @@ The Hexaware brand identity follows a **"less-is-more"** digital-first approach:
 
 ---
 
-## 4. Hexaware Logo & Branding Rules
-
-* **Wordmark Presentation:** The official **Hexaware** wordmark is rendered in custom sloped sans-serif typography.
-* **Background Compatibility:**
-  * On Light backgrounds (`#FFFFFF` or `#F4EFF2`): Use Hexaware Blue (`#3C2CDA`) or Black (`#040D43`) wordmark.
-  * On Dark Navy (`#040D43`) or Blue (`#3C2CDA`) backgrounds: Use Pure White (`#FFFFFF`) wordmark.
-* **Usage Restrictions:**
-  * Do **NOT** rotate or tilt the logo.
-  * Do **NOT** add drop shadows, color gradients, or outer glows to the logo.
-  * Do **NOT** stretch or distort proportions.
-  * Do **NOT** place the logo on low-contrast backgrounds.
-
----
-
-## 5. UI Component Design Standards
+## 4. UI Component Design Standards
 
 ### Buttons
 * **Primary Button:** Solid Hexaware Blue (`#3C2CDA`) background, Pure White (`#FFFFFF`) text, `Manrope` medium font weight, `6px` rounded corners (`rounded-md`), subtle hover brightness.
@@ -85,57 +71,3 @@ The Hexaware brand identity follows a **"less-is-more"** digital-first approach:
 * Background: `#FFFFFF`.
 * Text: `Heebo` 14px/16px.
 * Focus Ring: `2px solid #14CBDE` (Electric Blue cyan) with smooth transition.
-
-### Navigation Header & Sidebar
-* Background: Light surface (`#FFFFFF` or `#F4EFF2`) or Dark Navy (`#040D43`).
-* Active Item Indicator: Hexaware Blue (`#3C2CDA`) left border accent or text color highlight.
-
----
-
-## 6. Imagery & Iconography Guidelines
-
-* **Iconography:** Clean, single-color line stroke icons (1.5px/2px stroke, rounded caps). Key interaction icons may feature a subtle Electric Blue (`#14CBDE`) accent dot.
-* **Background Textures:** Smooth abstract liquid/glass gradients blending Hexaware Blue (`#3C2CDA`), Electric Blue (`#14CBDE`), and Dark Navy (`#040D43`).
-* ⚠️ **Prohibited Media:** Avoid cheesy stock photos, artificial handshakes, floating sci-fi hologram nodes, or robotic hands.
-
----
-
-## 7. Tailwind CSS Extension Reference
-
-To apply these brand tokens to a Tailwind CSS configuration:
-
-```javascript
-// tailwind.config.js extension
-module.exports = {
-  theme: {
-    extend: {
-      colors: {
-        hexaware: {
-          blue: '#3C2CDA',
-          navy: '#040D43',
-          darkblue: '#07125E',
-          brightblue: '#1D86FF',
-          electric: '#14CBDE',
-          bg: '#F4EFF2',
-          surface: '#F8F8F9',
-          border: '#CBD0E5',
-          borderDark: '#535983',
-          honey: '#EA9D00',
-          canary: '#F4CB4E',
-          silver: '#8088A7',
-          error: '#DA2D2C',
-        },
-      },
-      fontFamily: {
-        sans: ['Manrope', 'Heebo', 'system-ui', 'sans-serif'],
-        headline: ['Manrope', 'sans-serif'],
-        body: ['Heebo', 'sans-serif'],
-      },
-      borderRadius: {
-        card: '8px',
-        button: '6px',
-      },
-    },
-  },
-}
-```

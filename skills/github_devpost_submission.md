@@ -27,16 +27,7 @@ Every winning hackathon repo README must contain these 7 mandatory sections:
 - Mention the physical interaction (e.g., *"Live email delivered to judges via Resend in under 2 seconds"*).
 
 ### Section 3: Architecture Blueprint (Excalidraw Diagram)
-- Clean, hand-drawn-style Excalidraw or Mermaid diagram:
-  ```
-  User Request ──► React Frontend (Vite) ──► FastAPI Router
-                         │                        │
-                         ▼                        ▼
-                 Axios API Client          Service Layer ──► LLM Orchestrator
-                                                  │
-                                                  ▼
-                                            Repository ──► SQLite / PostgreSQL
-  ```
+- Clean, hand-drawn-style Excalidraw diagram embedded directly in the README.
 
 ### Section 4: Key Features Matrix
 A crisp Markdown table comparing traditional approaches vs. your solution:
@@ -67,29 +58,10 @@ Avatar, name, role (Frontend, Backend, AI/Data, Pitch Lead), and GitHub/LinkedIn
 
 ---
 
-## 3. GitHub MCP Server Automation Playbook
-
-Leverage the `@modelcontextprotocol/server-github` MCP server for instant repo hygiene:
-
-### 1. Generating Pull Requests & Issues:
-Ask Antigravity:
-> *"Use the github MCP tool to create a pull request with an executive summary of our backend layered architecture and list of all endpoints."*
-
-### 2. Conventional Commit Standards:
+## 3. Conventional Commit Standards
 Judges scan commit logs. Every commit must follow conventional commit formatting:
 - `feat(api): add items endpoints with unified ApiResponse envelope`
 - `feat(service): integrate Gemini LLM prompt pipeline`
 - `perf(db): add indexes to items table for sub-15ms queries`
 - `docs(readme): embed Excalidraw architecture diagram and feature table`
 - `style(ui): apply Hexaware Blue design tokens and typography`
-
----
-
-## 4. Devpost Submission Checklist
-
-Before clicking **Submit** on Devpost:
-- [ ] **Working Video Demo:** Under 3 minutes (1 min problem, 1.5 min live working demo, 30 sec architecture & impact).
-- [ ] **Architecture Diagram:** Exported high-res PNG from Excalidraw.
-- [ ] **Public GitHub Repo Link:** Repo set to **Public** with no private tokens in code.
-- [ ] **Testable Live URL:** Frontend deployed on Vercel/Netlify or clear local setup instructions.
-- [ ] **Inspiration & What It Does:** Clear story written in the Devpost text editor following the rubric.
