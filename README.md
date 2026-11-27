@@ -26,9 +26,25 @@ For complete architectural rules and layer boundaries, refer to [SKILLS.md](file
 
 ---
 
-## ⚡ Quick Start (Local Development)
+## ⚡ Quick Start (1-Click Launch)
 
-### 1. Backend Setup (FastAPI)
+### Run Both Backend & Frontend Simultaneously:
+
+**Linux / Mac / Git Bash:**
+```bash
+./start.sh    # Starts both FastAPI & React Vite, saves PIDs
+./stop.sh     # Cleanly terminates all services & frees ports 8000 & 5173
+```
+
+**Windows PowerShell:**
+```powershell
+.\start.ps1   # Launches Backend & Frontend in separate windows
+.\stop.ps1    # Cleanly stops both processes & frees ports
+```
+
+---
+
+## 🛠️ Manual Step-by-Step Setup
 ```bash
 # Navigate to backend
 cd backend

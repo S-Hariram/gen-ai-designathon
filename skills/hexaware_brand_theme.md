@@ -1,6 +1,6 @@
 # Hexaware UI Brand Guidelines & Design System Skill
 
-This skill defines the official **Hexaware Brand Guidelines (Q1 2024)** design tokens, typography rules, layout standards, and component specs for building and styling frontend user interfaces.
+This skill defines the official **Hexaware Brand Guidelines (Q1 2024)** design tokens, typography rules, layout standards, TanStack Query caching architecture, and console diagnostic logging for building frontend user interfaces.
 
 ---
 
@@ -56,18 +56,68 @@ The Hexaware brand identity follows a **"less-is-more"** digital-first approach:
 ## 4. UI Component Design Standards
 
 ### Buttons
-* **Primary Button:** Solid Hexaware Blue (`#3C2CDA`) background, Pure White (`#FFFFFF`) text, `Manrope` medium font weight, `6px` rounded corners (`rounded-md`), subtle hover brightness.
+* **Primary Button:** Solid Hexaware Blue (`#3C2CDA`) background, Pure White (`#FFFFFF`) text, `Manrope` medium font weight, `6px` rounded corners (`rounded-button`), subtle hover brightness.
 * **Secondary Button:** Light background (`#FFFFFF`), stroke border (`#CBD0E5`), dark text (`#040D43`), hover background (`#F4EFF2`).
 * **Ghost / Text Button:** Transparent background, Hexaware Blue (`#3C2CDA`) text, subtle background hover highlight.
 
 ### Cards & Containers
-* Background: `#FFFFFF` or `#F8F8F9`.
-* Border: `1px solid #CBD0E5`.
-* Border Radius: `8px` (`rounded-lg`).
-* Shadow: Minimalist low-blur shadow (`shadow-sm`) or flat bordered containers.
+* Background: `#FFFFFF` or `#F8F8F9` (Light) / `bg-slate-900` (Dark).
+* Border: `1px solid #CBD0E5` (Light) / `border-hexaware-border/30` (Dark).
+* Border Radius: `8px` (`rounded-card`).
 
-### Form Inputs & Controls
-* Border: `1px solid #CBD0E5`.
-* Background: `#FFFFFF`.
-* Text: `Heebo` 14px/16px.
-* Focus Ring: `2px solid #14CBDE` (Electric Blue cyan) with smooth transition.
+---
+
+## 5. TanStack Query Caching Standard (Zero-Latency Tab Switching)
+
+To ensure presentation demos are lightning fast without jarring spinners on every click:
+
+```javascript
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+
+// Default configuration:
+// - staleTime: 5 minutes (data served instantly from memory cache)
+// - refetchOnWindowFocus: false (avoids random network stalls while switching presentation windows)
+
+export function useDataQuery() {
+  const queryClient = useQueryClient();
+
+  const { data, isLoading } = useQuery({
+    queryKey: ['myResource'],
+    queryFn: () => apiClient.get('/resource/').then(r => r.data.data),
+  });
+
+  const mutation = useMutation({
+    mutationFn: (newEntry) => apiClient.post('/resource/', newEntry),
+    onSuccess: () => {
+      // Invalidate and automatically refetch in background
+      queryClient.invalidateQueries({ queryKey: ['myResource'] });
+    },
+  });
+
+  return { data, loading: isLoading, create: mutation.mutateAsync };
+}
+```
+
+---
+
+## 6. Frontend Diagnostic Console Logging (`logger.js`)
+
+Never allow silent UI failures or mystery network errors during hackathon development. Every API call and critical state transition must be logged using the standardized console logger:
+
+```javascript
+import { logger } from '../utils/logger';
+
+// 1. API Calls (Logged automatically by Axios interceptor)
+logger.api('GET', '/api/v1/items', { status: 200 });
+
+// 2. State & Component Actions
+logger.state('FILTER_CHANGED', { activeCategory: 'AI' });
+
+// 3. User & Diagnostic Info
+logger.info('AUTH', 'User session verified');
+
+// 4. Catches & Errors
+logger.error('STREAM_FAILED', error, { prompt: userPrompt });
+```
+
+This formats logs in the browser DevTools with distinct Hexaware colors (`#14CBDE` for APIs, `#EA9D00` for State, `#DA2D2C` for Errors) for instant debugging.

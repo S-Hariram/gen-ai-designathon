@@ -1,2 +1,3 @@
-from app.models.item import Item
-__all__ = ["Item"]
+# Database models registry
+# Domain models will be registered here when the problem statement is announced.
+__all__ = []

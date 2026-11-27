@@ -29,6 +29,13 @@ htmlcov/
 *.sqlite3
 *.db
 
+# Logs
+logs/
+*.log
+backend/logs/*.log
+!backend/logs/.gitkeep
+.pids
+
 # Node / React
 node_modules/
 npm-debug.log*

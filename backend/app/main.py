@@ -4,7 +4,11 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.core.config import settings
 from app.core.database import Base, engine
 from app.core.exceptions import AppException, app_exception_handler
+from app.core.logging_config import setup_logging, logger
 from app.api.v1.router import api_router
+
+# Initialize compact single-line logging
+setup_logging()
 
 # Create database tables automatically
 Base.metadata.create_all(bind=engine)
@@ -19,14 +23,20 @@ app = FastAPI(
 # Register custom exception handler (converts all errors to unified ApiResponse)
 app.add_exception_handler(AppException, app_exception_handler)
 
-# Execution timing middleware (calculates sub-millisecond latency)
+# Compact request logging middleware (single line per request)
 @app.middleware("http")
-async def add_process_time_header(request: Request, call_next):
+async def add_process_time_and_log(request: Request, call_next):
     start_time = time.perf_counter()
-    response = await call_next(request)
-    process_time_ms = (time.perf_counter() - start_time) * 1000
-    response.headers["X-Process-Time-Ms"] = f"{process_time_ms:.2f}"
-    return response
+    try:
+        response = await call_next(request)
+        ms = (time.perf_counter() - start_time) * 1000
+        response.headers["X-Process-Time-Ms"] = f"{ms:.1f}"
+        logger.info(f"{request.method} {request.url.path} -> {response.status_code} ({ms:.1f}ms)")
+        return response
+    except Exception as exc:
+        ms = (time.perf_counter() - start_time) * 1000
+        logger.debug(f"{request.method} {request.url.path} exception: {exc}")
+        raise exc
 
 # Set up CORS for frontend communication
 app.add_middleware(

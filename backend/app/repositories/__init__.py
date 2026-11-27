@@ -1,2 +1,3 @@
-from app.repositories.item_repository import ItemRepository
-__all__ = ["ItemRepository"]
+from app.repositories.base_repository import BaseRepository
+
+__all__ = ["BaseRepository"]
