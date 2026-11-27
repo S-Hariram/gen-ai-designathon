@@ -1,6 +1,6 @@
 # Hackathon Engineering Master Codex (SKILLS.md)
 
-This is the central master codex for the **Gen AI Designathon**. All engineering skills, design guidelines, and presentation strategies are organized modularly in the [**`skills/`**](file:///c:/Users/2000163737/Downloads/Gen%20AI%20Designathon/skills/) directory.
+This is the central master codex for the **Gen AI Designathon**. All engineering skills, design guidelines, prompt engineering frameworks, and presentation strategies are organized modularly in the [**`skills/`**](file:///c:/Users/2000163737/Downloads/Gen%20AI%20Designathon/skills/) directory.
 
 ---
 
@@ -19,6 +19,9 @@ Every team member and AI assistant must follow these specialized skill modules:
 
 | Skill Guide | Domain & Focus | Key Highlights |
 | :--- | :--- | :--- |
+| [**`skills/advanced_prompt_engineering.md`**](file:///c:/Users/2000163737/Downloads/Gen%20AI%20Designathon/skills/advanced_prompt_engineering.md) | **Advanced Prompt Engineering** | &bull; ReAct (Reason+Act) tool loops<br>&bull; Chain-of-Thought & Step-Back abstraction<br>&bull; Few-Shot in-context exemplars<br>&bull; Self-Correction & automated reflection loops |
+| [**`skills/rag_vector_search.md`**](file:///c:/Users/2000163737/Downloads/Gen%20AI%20Designathon/skills/rag_vector_search.md) | **Local RAG & Semantic Retrieval** | &bull; Sub-10ms in-memory cosine similarity<br>&bull; Zero external cloud DB dependency<br>&bull; Semantic Markdown header chunking<br>&bull; High-signal context injection |
+| [**`skills/multi_agent_workflows.md`**](file:///c:/Users/2000163737/Downloads/Gen%20AI%20Designathon/skills/multi_agent_workflows.md) | **Multi-Agent Orchestration** | &bull; Planner &rarr; Worker &rarr; Critic tri-agent state machine<br>&bull; Real-time progress visualizer for React<br>&bull; Automated quality auditing before display |
 | [**`skills/backend_architecture_standards.md`**](file:///c:/Users/2000163737/Downloads/Gen%20AI%20Designathon/skills/backend_architecture_standards.md) | **Backend & API Standards** | &bull; Unified `ApiResponse[T]` envelope<br>&bull; Realistic file size (200-350 lines, max 500)<br>&bull; Sub-15ms indexed DB queries<br>&bull; Strict 4-tier layer isolation |
 | [**`skills/hexaware_brand_theme.md`**](file:///c:/Users/2000163737/Downloads/Gen%20AI%20Designathon/skills/hexaware_brand_theme.md) | **Frontend UI Design System** | &bull; Official Hexaware Blue (`#3C2CDA`) tokens<br>&bull; Pure React (JavaScript / JSX - No TypeScript)<br>&bull; Clean typography (`Manrope` + `Heebo`)<br>&bull; Pre-built buttons, inputs, and card specs |
 | [**`skills/genai_llm_pipeline.md`**](file:///c:/Users/2000163737/Downloads/Gen%20AI%20Designathon/skills/genai_llm_pipeline.md) | **GenAI LLM Pipeline** | &bull; Deterministic structured JSON outputs<br>&bull; Real-time token streaming with SSE<br>&bull; Prompt template separation (`app/prompts/`)<br>&bull; Fail-safe mock fallbacks for live demos |
@@ -50,8 +53,9 @@ Every team member and AI assistant must follow these specialized skill modules:
      - Returns unified ApiResponse dictionary
                           │
 [ Service Layer: Business & AI Logic ] (backend/app/services/)
-     - Business logic & data transformations
-     - Gemini LLM agent pipeline (Streaming / Structured)
+     - Multi-Agent Orchestrator (Planner -> Worker -> Critic)
+     - Advanced Prompts (ReAct / Few-Shot / CoT)
+     - Fast Local RAG Search (<10ms)
      - Resend email trigger (The Magic Moment)
                           │
 [ Repository Layer: Sub-ms DB Queries ] (backend/app/repositories/)
