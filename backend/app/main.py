@@ -1,4 +1,5 @@
-from fastapi import FastAPI
+import time
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from app.core.config import settings
 from app.core.database import Base, engine
@@ -14,6 +15,15 @@ app = FastAPI(
     redoc_url="/redoc",
 )
 
+# Execution timing middleware (calculates sub-millisecond latency)
+@app.middleware("http")
+async def add_process_time_header(request: Request, call_next):
+    start_time = time.perf_counter()
+    response = await call_next(request)
+    process_time_ms = (time.perf_counter() - start_time) * 1000
+    response.headers["X-Process-Time-Ms"] = f"{process_time_ms:.2f}"
+    return response
+
 # Set up CORS for frontend communication
 app.add_middleware(
     CORSMiddleware,
@@ -28,7 +38,7 @@ app.include_router(api_router, prefix=settings.API_V1_STR)
 
 @app.get("/health", tags=["system"])
 def health_check():
-    """Health check endpoint for quick uptime and connectivity verification."""
+    """Health check endpoint for quick uptime and latency verification."""
     return {
         "status": "healthy",
         "service": settings.PROJECT_NAME,

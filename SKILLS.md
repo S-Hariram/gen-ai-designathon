@@ -1,102 +1,70 @@
-# Hackathon Engineering & Architecture Standards (SKILLS.md)
+# Hackathon Engineering Master Codex (SKILLS.md)
 
-This document establishes the mandatory architectural patterns, layer boundaries, and development workflows for this hackathon project. All team members and AI assistants must follow these standards to ensure parallel team collaboration without merge conflicts or architectural rot.
+This is the central master codex for the **Gen AI Designathon**. It integrates our 3 specialized engineering skills into a unified, high-velocity development standard designed to win hackathon judging.
 
 ---
 
-## 1. Architectural Philosophy: Strict Layer Separation
+## 🎯 The 3 Hackathon Winning Pillars
 
-To prevent spaghetti code under hackathon time pressure, our code strictly adheres to a **4-tier separation of concerns**:
+Judges score projects across 3 non-negotiable dimensions:
+1. **A Flawless Working Demo:** Zero errors, sub-millisecond query responses, and interactive live UI.
+2. **A 5-Star Presentation & Architecture:** Crystal-clear Excalidraw blueprints, clean code separation, and Devpost submission.
+3. **The "Magic Moment":** A live physical interaction on stage (e.g., real-time email alert to judges via Resend).
+
+---
+
+## 📚 Master Skills Directory
+
+All team members and AI assistants must follow these specialized skill modules:
+
+| Skill Guide | Domain & Purpose | Key Highlights |
+| :--- | :--- | :--- |
+| [**backend_architecture_standards.md**](file:///c:/Users/2000163737/Downloads/Gen%20AI%20Designathon/backend_architecture_standards.md) | **Backend & API Standards** | &bull; Unified `ApiResponse[T]` envelope<br>&bull; Max 150 lines per file (anti-bloat)<br>&bull; Sub-15ms indexed DB queries<br>&bull; Strict layer boundaries (Router &rarr; Service &rarr; Repo) |
+| [**hexaware_brand_theme.md**](file:///c:/Users/2000163737/Downloads/Gen%20AI%20Designathon/hexaware_brand_theme.md) | **Frontend UI & Design System** | &bull; Official Hexaware Blue (`#3C2CDA`) tokens<br>&bull; Clean typography (`Manrope` & `Heebo`)<br>&bull; Pure React (JavaScript / JSX - No TypeScript)<br>&bull; Crisp cards, inputs, and button components |
+| [**github_devpost_submission.md**](file:///c:/Users/2000163737/Downloads/Gen%20AI%20Designathon/github_devpost_submission.md) | **GitHub & Devpost 5-Star Playbook** | &bull; 7-section winning README structure<br>&bull; Conventional commit logs for judges<br>&bull; Excalidraw architecture blueprints<br>&bull; Devpost submission rubric checklist |
+
+---
+
+## ⚡ The Token-Economy Rule (Critical for AI Speed & Cost)
+
+To ensure the AI agent responds in seconds without burning context window limits:
+1. **Never generate 1,000-line monolithic files.** Every file must remain **under 150 lines**.
+2. **Split by Domain:** Separate routes, business logic, DB queries, and schemas into dedicated modules.
+3. **Self-Documenting Code:** Write expressive function and variable names in standard `snake_case` (Python) and `camelCase` (JS) instead of paragraphs of redundant comments.
+
+---
+
+## 🏛️ End-to-End Architectural Flow
 
 ```
-[ Frontend (React + TS) ]
-           │  HTTP / JSON
-           ▼
-[ API Layer (Routers/Controllers) ]  <── app/api/v1/
-           │  Validated DTOs (Pydantic)
-           ▼
-[ Service Layer (Business Logic) ]   <── app/services/
-           │  Domain Entities & Logic
-           ▼
-[ Repository Layer (DB Access) ]     <── app/repositories/
-           │  Queries / CRUD operations
-           ▼
-[ Database & External APIs ]         <── SQLite/PostgreSQL, LLMs, Resend
+[ Frontend: React (JSX) + Tailwind + Hexaware Theme ]
+                          │
+                   REST JSON (Axios)
+                          ▼
+[ API Layer: FastAPI Routers ] (backend/app/api/v1/)
+     - Parses request
+     - Injects Service
+     - Returns unified ApiResponse dictionary
+                          │
+[ Service Layer: Business & AI Logic ] (backend/app/services/)
+     - Business logic & data transformations
+     - Gemini LLM agent pipeline
+     - Resend email trigger (Magic Moment)
+                          │
+[ Repository Layer: Sub-ms DB Queries ] (backend/app/repositories/)
+     - Indexed CRUD operations (<15ms latency)
+     - Zero business or HTTP logic
+                          │
+[ Storage Layer ] (backend/app/models/)
+     - SQLite (zero-config local speed) / PostgreSQL
 ```
 
-### Layer Boundaries & Rules
-
-| Layer | Directory | Responsibility | Allowed to Call | FORBIDDEN |
-| :--- | :--- | :--- | :--- | :--- |
-| **API Layer** | `backend/app/api/` | HTTP routing, request parsing, response formatting, status codes | Service Layer, Schema DTOs | Direct DB queries, business math, external API calls |
-| **Service Layer** | `backend/app/services/` | Business rules, AI/LLM orchestration, email alerts (Resend), workflow logic | Repository Layer, external clients | FastAPI Request/Response objects, raw SQL |
-| **Repository Layer** | `backend/app/repositories/` | Pure DB queries (CRUD), filtering, joins, transaction handling | DB Models, Session | Direct HTTP responses, business calculations |
-| **Schemas / Models** | `backend/app/schemas/` & `backend/app/models/` | Data shapes, validation rules (Pydantic), ORM tables | None (pure definitions) | Business logic, network calls |
-
 ---
 
-## 2. Backend Stack & Standards (Python / FastAPI)
+## 📋 Hackathon Execution Checklist
 
-- **Framework:** FastAPI (async-first, automatic OpenAPI docs at `/docs`)
-- **Data Validation:** Pydantic v2
-- **ORM / Database:** SQLAlchemy 2.0 (async or sync) or SQLModel with SQLite for zero-config hackathon speed
-- **Configuration:** `pydantic-settings` reading from `.env`
-
-### Backend Rules:
-1. **Never write DB queries inside routers/endpoints.** Every DB query lives in `app/repositories/`.
-2. **Never call LLMs or external services inside routers.** Every external integration lives in `app/services/`.
-3. **Always use schemas for Request and Response:**
-   - Input: `UserCreateRequest`
-   - Output: `UserResponse`
-4. **Environment Secrets:** Never commit `.env`. Always update `.env.example` when adding a new key.
-
----
-
-## 3. Frontend Stack & Standards (React / JavaScript JSX)
-
-- **Build Tool:** Vite + React (JavaScript / JSX - No TypeScript)
-- **Styling:** Tailwind CSS + Shadcn UI / 21st.dev components
-- **State & Data Fetching:** Custom async hooks with Axios
-- **Icons:** Lucide-React
-
-### Frontend Directory Standard:
-```
-frontend/src/
-├── api/             # Central Axios client and API endpoint calls (client.js, itemsApi.js)
-├── components/      # Reusable UI elements (Navbar.jsx, Modal.jsx, Button.jsx)
-├── features/        # Feature-driven modules (e.g., items/ItemList.jsx, auth, dashboard)
-├── hooks/           # Custom reusable React hooks (e.g., useItems.js, useDebounce.js)
-├── services/        # Client-side data transforms & formatting
-└── utils/           # Helper functions, constants, formatting
-```
-
-### Frontend Rules:
-1. **Never use raw `fetch()` or `axios.get()` inside React UI components.** Use functions exported from `src/api/`.
-2. **Keep pure React JSX clean and concise.**
-3. **Component file size limit:** Keep components under 150 lines. Split complex cards/sections into subcomponents.
-
----
-
-## 4. Git & Team Collaboration Conventions
-
-### Branching Strategy
-- `main`: Protected production-ready branch (always working, ready to demo).
-- `dev`: Integration branch for testing full frontend + backend.
-- Feature branches:
-  - `feat/backend-<feature-name>` (e.g. `feat/backend-gemini-pipeline`)
-  - `feat/frontend-<feature-name>` (e.g. `feat/frontend-dashboard-ui`)
-  - `fix/<bug-name>`
-
-### Commit Message Standard:
-- `feat: add resend email notification service`
-- `fix: resolve CORS issue between vite and fastapi`
-- `docs: update setup instructions in README`
-- `refactor: extract db query to repository layer`
-
----
-
-## 5. Hackathon Winning Checklist ("The Magic Moment")
-- [ ] **Working Demo:** Backend `/docs` testable, Frontend fully connected with real data.
-- [ ] **Architecture Blueprint:** Editable Excalidraw diagram ready for the pitch deck.
-- [ ] **Physical Interaction:** Live action (e.g., email via Resend or SMS) during the presentation.
-- [ ] **GitHub Polish:** Professional `README.md` with demo GIF, architecture diagram, feature matrix, and clean commit history.
+- [ ] **Data Model Indexed:** Ensure all filterable fields have `index=True` in models.
+- [ ] **Unified Response:** Ensure all endpoints wrap data in `ApiResponse(success=True, data=...)`.
+- [ ] **Hexaware Styling:** Use `hexaware.blue` (`#3C2CDA`), `Manrope` font, and 6px border radius.
+- [ ] **Clean Commits:** Use `feat:`, `fix:`, `perf:`, and `docs:` prefixes.
+- [ ] **Working Presentation Deck:** Excalidraw architecture diagram exported and ready.
