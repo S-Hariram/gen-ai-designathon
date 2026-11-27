@@ -52,28 +52,27 @@ To prevent spaghetti code under hackathon time pressure, our code strictly adher
 
 ---
 
-## 3. Frontend Stack & Standards (React / TypeScript)
+## 3. Frontend Stack & Standards (React / JavaScript JSX)
 
-- **Build Tool:** Vite + React (TypeScript)
+- **Build Tool:** Vite + React (JavaScript / JSX - No TypeScript)
 - **Styling:** Tailwind CSS + Shadcn UI / 21st.dev components
-- **State & Data Fetching:** TanStack Query (React Query) or custom async hooks with Axios
+- **State & Data Fetching:** Custom async hooks with Axios
 - **Icons:** Lucide-React
 
 ### Frontend Directory Standard:
 ```
 frontend/src/
-├── api/             # Central Axios client and typed API endpoint calls
-├── components/      # Reusable UI elements (Button, Modal, Input, Navbar)
-├── features/        # Feature-driven modules (e.g., auth, dashboard, generator)
-├── hooks/           # Custom reusable React hooks (e.g., useDebounce, useAuth)
+├── api/             # Central Axios client and API endpoint calls (client.js, itemsApi.js)
+├── components/      # Reusable UI elements (Navbar.jsx, Modal.jsx, Button.jsx)
+├── features/        # Feature-driven modules (e.g., items/ItemList.jsx, auth, dashboard)
+├── hooks/           # Custom reusable React hooks (e.g., useItems.js, useDebounce.js)
 ├── services/        # Client-side data transforms & formatting
-├── types/           # TypeScript interfaces matching backend Pydantic schemas
 └── utils/           # Helper functions, constants, formatting
 ```
 
 ### Frontend Rules:
 1. **Never use raw `fetch()` or `axios.get()` inside React UI components.** Use functions exported from `src/api/`.
-2. **Every API response must have a TypeScript interface** in `src/types/`.
+2. **Keep pure React JSX clean and concise.**
 3. **Component file size limit:** Keep components under 150 lines. Split complex cards/sections into subcomponents.
 
 ---

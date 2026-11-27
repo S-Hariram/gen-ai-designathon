@@ -3,7 +3,7 @@ import { Navbar } from './components/common/Navbar';
 import { ItemList } from './features/items/ItemList';
 import { Rocket, ShieldCheck, Zap } from 'lucide-react';
 
-export const App: React.FC = () => {
+export const App = () => {
   return (
     <div className="min-h-screen bg-slate-950 flex flex-col font-sans">
       <Navbar />
@@ -21,7 +21,7 @@ export const App: React.FC = () => {
             </h1>
             <p className="mt-2 text-sm text-slate-400 leading-relaxed">
               Equipped with strict 4-tier separation (API &rarr; Service &rarr; Repository &rarr; Schemas),
-              Vite + React frontend with typed API clients, and live SQLite database persistence.
+              pure React (JavaScript / JSX) frontend with modular API clients, and live SQLite database persistence.
             </p>
 
             <div className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-slate-300">
@@ -31,7 +31,7 @@ export const App: React.FC = () => {
               </div>
               <div className="flex items-center space-x-2 bg-slate-800/50 p-2.5 rounded-lg border border-slate-700/50">
                 <Zap className="h-4 w-4 text-amber-400" />
-                <span>Zero-Latency Hot Reload</span>
+                <span>Pure React (No TS)</span>
               </div>
               <div className="flex items-center space-x-2 bg-slate-800/50 p-2.5 rounded-lg border border-slate-700/50">
                 <Rocket className="h-4 w-4 text-indigo-400" />
@@ -46,7 +46,7 @@ export const App: React.FC = () => {
       </main>
 
       <footer className="border-t border-slate-800 py-6 text-center text-xs text-slate-500">
-        Built for Gen AI Designathon &bull; React (TypeScript) + FastAPI (Python) &bull; Follows standards in SKILLS.md
+        Built for Gen AI Designathon &bull; React (JavaScript / JSX) + FastAPI (Python) &bull; Follows standards in SKILLS.md
       </footer>
     </div>
   );

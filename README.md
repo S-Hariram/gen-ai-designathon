@@ -1,6 +1,6 @@
 # GenAI Hackathon Platform 🚀
 
-A full-stack, enterprise-grade Hackathon application powered by **FastAPI (Python)** and **React (TypeScript)**, engineered for high performance, modularity, and rapid team collaboration.
+A full-stack, enterprise-grade Hackathon application powered by **FastAPI (Python)** and **React (JavaScript / JSX)**, engineered for high performance, modularity, and rapid team collaboration.
 
 ---
 
@@ -9,7 +9,7 @@ A full-stack, enterprise-grade Hackathon application powered by **FastAPI (Pytho
 The system strictly follows a clean 4-tier layered architecture:
 
 ```
-[ Frontend: React + TS + Tailwind / Shadcn UI ]
+[ Frontend: React + JSX + Tailwind ]
                        │
                   REST / JSON
                        ▼

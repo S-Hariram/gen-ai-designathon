@@ -1,11 +1,10 @@
 import { useState, useEffect, useCallback } from 'react';
 import { itemsApi } from '../api/itemsApi';
-import { Item, ItemCreateInput } from '../types/item';
 
 export function useItems() {
-  const [items, setItems] = useState<Item[]>([]);
-  const [loading, setLoading] = useState<boolean>(true);
-  const [error, setError] = useState<string | null>(null);
+  const [items, setItems] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
   const fetchItems = useCallback(async () => {
     try {
@@ -13,7 +12,7 @@ export function useItems() {
       setError(null);
       const data = await itemsApi.getAll();
       setItems(data);
-    } catch (err: any) {
+    } catch (err) {
       setError(err.message || 'Failed to load items');
     } finally {
       setLoading(false);
@@ -24,22 +23,22 @@ export function useItems() {
     fetchItems();
   }, [fetchItems]);
 
-  const addItem = async (input: ItemCreateInput) => {
+  const addItem = async (input) => {
     try {
       const newItem = await itemsApi.create(input);
       setItems((prev) => [newItem, ...prev]);
       return newItem;
-    } catch (err: any) {
+    } catch (err) {
       setError(err.message || 'Failed to create item');
       throw err;
     }
   };
 
-  const removeItem = async (id: number) => {
+  const removeItem = async (id) => {
     try {
       await itemsApi.delete(id);
       setItems((prev) => prev.filter((item) => item.id !== id));
-    } catch (err: any) {
+    } catch (err) {
       setError(err.message || 'Failed to delete item');
       throw err;
     }

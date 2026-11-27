@@ -2,13 +2,13 @@ import React, { useState } from 'react';
 import { useItems } from '../../hooks/useItems';
 import { PlusCircle, Trash2, Loader2, CheckCircle2 } from 'lucide-react';
 
-export const ItemList: React.FC = () => {
+export const ItemList = () => {
   const { items, loading, error, addItem, removeItem } = useItems();
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!title.trim()) return;
 
