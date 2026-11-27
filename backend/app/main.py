@@ -3,6 +3,7 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from app.core.config import settings
 from app.core.database import Base, engine
+from app.core.exceptions import AppException, app_exception_handler
 from app.api.v1.router import api_router
 
 # Create database tables automatically
@@ -14,6 +15,9 @@ app = FastAPI(
     docs_url="/docs",
     redoc_url="/redoc",
 )
+
+# Register custom exception handler (converts all errors to unified ApiResponse)
+app.add_exception_handler(AppException, app_exception_handler)
 
 # Execution timing middleware (calculates sub-millisecond latency)
 @app.middleware("http")
